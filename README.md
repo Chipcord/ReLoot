@@ -9,34 +9,35 @@ Wanted to generate loot inside chests without having to fill them manually? This
 To generate loot in a certain radius, use this command:
 
 ```
-/reloot generateNewLoot <loottable> [radius] [mode] [refill] [time in seconds]
+/reloot <container type> generateNewLoot <loottable> [radius] [mode] [refill] [time in seconds]
 ```
 To generate loot in all loaded chunks, use this command:
 
 ```
-/reloot regenerateAllLoot <loottable> [mode] [refill] [time in seconds]
+/reloot <container type> regenerateAllLoot <loottable> [mode] [refill] [time in seconds]
 ```
+- **<container type>** what kind of container you're relooting (chest/trapped_chest/barrel/all)
 - **<loottable>** represents the loottable to fill the chests with.
 - **[radius]** only chests within the radius (default is 50 blocks) are affected.
 - **[mode]** can either be replace or keep (optional, default is keep). If set to keep, the chest keeps items already inside the chests, and if set to replace, it replaces existing loot.
 - **[refill]** optional; disabled by default. If refill is set, you also need to set the time for the refill to happen. This will refill the chest after said time and repeat until the world is stopped.
-- **time in seconds** The time in seconds until a refill happens.
+- **time in seconds** the time in seconds until a refill happens.
 
 ## Examples
 
 This replaces all items in chests within a 100 blocks with the "simple_dungeon" loottable:
 ```
-/reloot generateNewLoot minecraft:chests/simple_dungeon 100 replace
+/reloot chest generateNewLoot minecraft:chests/simple_dungeon 100 replace
 ```
 
-This adds items from the "desert_pyramid" loottable into every chest in all loaded chunks:
+This adds items from the "desert_pyramid" loottable into every container in all loaded chunks:
 ```
-/reloot regenerateAllLoot minecraft:chests/desert_pyramid keep
+/reloot all regenerateAllLoot minecraft:chests/desert_pyramid keep
 ```
 
-This adds items from the "random_rarity_chest" loottable into every chest and refills them after 60 seconds.
+This adds items from the "random_rarity_chest" loottable into every barrel and refills them after 60 seconds.
 ```
-/reloot regenerateAllLoot reloot:chests/random_rarity_chest replace refill 60
+/reloot barrel regenerateAllLoot reloot:chests/random_rarity_chest replace refill 60
 ```
 
 
@@ -91,7 +92,6 @@ minecraft:chests/woodland_mansion
 
 
 ## Plans for the future (concepts)
-- Other containers support including Trapped Chests, Barrels, etc.
 - Multiple loottables support (for example: 30% simple_dungeon and 70% desert_pyramid).
 - Modded containers such as safes, drawers which can replace chests with a command.
 - Built-in loottables that support different mods (example: reloot:chests/rare_chest which contains mostly rare items or other themed loottables).
