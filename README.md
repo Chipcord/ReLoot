@@ -3,7 +3,7 @@ Wanted to generate loot inside chests without having to fill them manually? This
 
 **This mod works with all mods as long as they provide a valid loottable. See below if you don't know what that is.**
 
-**This mod only supports normal chests, not barrels, etc (This is something I'm working on).**
+**This mod works with chests, trapped chests and barrels. Might add support for custom containers in the future.**
 
 ## Commands
 To generate loot in a certain radius, use this command:
